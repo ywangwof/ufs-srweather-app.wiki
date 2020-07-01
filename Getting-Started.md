@@ -107,7 +107,7 @@ For automatic resubmission of the workflow (every 3 minutes), the following line
 
 ### On Stampede: ###
 
-Since there is still no rocoto installed on Stampede2.tacc.utexas.edu and the capability to run tasks outside of **rocoto** is a work going-on, users can use Shell scripts to run the tasks one by one manually. A set of working scripts is available here, ``/work/00315/tg455890/stampede2/regional_fv3/fv3sar.odin``. The following steps is outlined for using these scripts:
+Since there is still no rocoto installed on Stampede2.tacc.utexas.edu and the capability to run tasks outside of **rocoto** is a work on-going, users can use Shell scripts to run the tasks one by one manually. A set of working scripts is available here, ``/work/00315/tg455890/stampede2/regional_fv3/fv3sar.odin``. The following steps is outlined for using these scripts:
 
     s.1 Generated the workflow as outlined in Step 3 above.
     s.2 Copy the scripts in "/work/00315/tg455890/stampede2/regional_fv3/fv3sar.odin" to any working directory, let it be FV3SCRIPT.
