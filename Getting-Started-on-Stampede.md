@@ -18,7 +18,7 @@ Visit [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-externa
 Download the static files required for running the SRW Application from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/fix/) or use the existing ones in an user directory here, _/work/00315/tg455890/stampede2/regional_fv3/fix_am_ && _/work/00315/tg455890/stampede2/regional_fv3/fix_orog_.
 
    ### 2.3 Pre-staged raw initial conditions
-Download raw initial conditions for your case to be run and the path should be set in `config.sh` as described in Section 5. A sample of GFS dataset at **2019061500** is available here, _/work/00315/tg455890/stampede2/regional_fv3/gfs/2019061500_.
+Download raw initial conditions for your case to be run and the path should be set in `config.sh` as described in Section 5. A sample of GFS dataset at _2019061500_ is available here, _/work/00315/tg455890/stampede2/regional_fv3/gfs/2019061500_.
 
    ### 2.4 Python modules
 Load module python 3.7 and install these Python3 modules, `f90nml`, `Jinja2`, `Cartopy` and `pygrib` etc., here are the instructions to install modules `f90nml` and `Jinja2` in your home directory,
