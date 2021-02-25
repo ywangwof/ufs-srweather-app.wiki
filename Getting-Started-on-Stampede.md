@@ -91,7 +91,13 @@ Run cmake to set up the Makefile, then run make
 If this step is successful, there should be twelve executables in `ufs-srweather-app/bin` including an executable for the model **NEMS.exe**.
 
 ## 5. Generate the workflow experiment:
+If you have not done so yet, activate the regional_workflow conda environment:
+```
+  $> eval "$(/path/to/your/conda/installation/bin/conda shell.bash hook)"
+  $> conda activate regional_workflow
+```
 
+Then:
 ```
    cd ufs-srweather-app/regional_workflow/ush
    cp config.community.sh config.sh
