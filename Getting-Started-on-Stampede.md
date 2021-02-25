@@ -139,9 +139,9 @@ A set of help scripts is available as [fv3lam-slurm](https://github.com/dtcenter
 ```
    $> cd $EXPTDIR
    $> git clone -b ufs-v1.0.0 https://github.com/dtcenter/fv3lam-slurm
-   $> mv fv3lam-slurm/* .
+   $> cd fv3lam-slurm
 ```
-where `$EXPTDIR` is the experiment directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above (**Please replace $EXPTDIR with your actual experiment path above and all the following commands**). 
+where `$EXPTDIR` is the experiment directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above. 
 
 Please read file `README.md` in that directory first. Or you can get a brief instruction about this script by running
 ```
