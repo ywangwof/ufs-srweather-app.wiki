@@ -131,8 +131,7 @@ Since there is still no `rocoto` installed on **Stampede2**, users should run th
 A set of help scripts is available as [fv3lam-slurm](https://github.com/dtcenter/fv3lam-slurm) that may be useful for you to get started. You can clone the repository using this command,
 ```
    $> cd $EXPT_DIR
-   $> git clone -b ufs-v1.0.0 https://github.com/dtcenter/fv3lam-slurm fv3lam.stampede
-   $> cd fv3lam.stampede
+   $> git clone -b ufs-v1.0.0 https://github.com/dtcenter/fv3lam-slurm .
 ```
 where `$EXPT_DIR` is the experiment directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above (**Please replace $EXPT_DIR with your actual experiment path above and all the following commands**). 
 
