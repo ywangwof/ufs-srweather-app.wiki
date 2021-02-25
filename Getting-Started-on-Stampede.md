@@ -96,8 +96,7 @@ If you have not done so yet, activate the regional_workflow conda environment:
   $> eval "$(/path/to/your/conda/installation/bin/conda shell.bash hook)"
   $> conda activate regional_workflow
 ```
-
-Then:
+Also, do not forget to set `WORKDIR` as described in the [UFS Short-Range Weather App Users Guide](https://ufs-srweather-app.readthedocs.io/en/latest/).
 ```
    cd ufs-srweather-app/regional_workflow/ush
    cp config.community.sh config.sh
@@ -130,37 +129,39 @@ Then generate the workflow:
 ```
    ./generate_FV3SAR_wflow.sh
 ```
+Set the environment variable `EXPTDIR` to the value that the `generate_FV3SAR_wflow.sh` reports at the end.
+
 ## 6. Run the workflow:
 
 Since there is still no `rocoto` installed on **Stampede2**, users should run the SRW Application tasks one by one using the wrapper scripts in _ufs-srweather-app/regional_workflow/ush/wrappers_. 
 
 A set of help scripts is available as [fv3lam-slurm](https://github.com/dtcenter/fv3lam-slurm) that may be useful for you to get started. You can clone the repository using this command,
 ```
-   $> cd $EXPT_DIR
+   $> cd $EXPTDIR
    $> git clone -b ufs-v1.0.0 https://github.com/dtcenter/fv3lam-slurm
    $> mv fv3lam-slurm/* .
 ```
-where `$EXPT_DIR` is the experiment directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above (**Please replace $EXPT_DIR with your actual experiment path above and all the following commands**). 
+where `$EXPTDIR` is the experiment directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above (**Please replace $EXPTDIR with your actual experiment path above and all the following commands**). 
 
 Please read file `README.md` in that directory first. Or you can get a brief instruction about this script by running
 ```
    $> run_fv3lam.sh -h
 ```
-Basically, the script just inserts the SLURM directives (based on the settings in `$EXPT_DIR/FV3LAM_wflow.xml` that is generated in Section 5 above) to the wrapper scripts and then run them one by one. The generated job scripts for all tasks will be in directory `$EXPT_DIR/log`. 
+Basically, the script just inserts the SLURM directives (based on the settings in `$EXPTDIR/FV3LAM_wflow.xml` that is generated in Section 5 above) to the wrapper scripts and then run them one by one. The generated job scripts for all tasks will be in directory `$EXPTDIR/log`. 
 
 First, you run
 ```
-   $> get_files.sh $EXPT_DIR/var_defns.sh
+   $> get_files.sh $EXPTDIR/var_defns.sh
 ```
 to stage the GFS initial datasets. 
 
 Then, you can run
 ```
-  $> run_fv3lam.sh -m stampede  $EXPT_DIR/var_defns.sh job_name
+  $> run_fv3lam.sh -m stampede  $EXPTDIR/var_defns.sh job_name
 ```
 Where the `job_name` is any one from `[grid, orog, sfc, ics, lbcs, fcst, post]` in that order.
 
-After each job, you can check the job standard output (`out.make_xxxx_%j`) and standard error (`err.make_xxxx_%j`) in `$EXPT_DIR/log`, where _xxxx_ is the `job_name` from above and `%j` is the job id assigned by the SLURM scheduler.
+After each job, you can check the job standard output (`out.make_xxxx_%j`) and standard error (`err.make_xxxx_%j`) in `$EXPTDIR/log`, where _xxxx_ is the `job_name` from above and `%j` is the job id assigned by the SLURM scheduler.
     
 ## 7. Plotting the output:
 If you have installed all the Python modules as described in section 2.4, you can plot the SRW Application forecast by following Step 7 in [Getting Started](https://github.com/ufs-community/ufs-srweather-app/wiki/Getting-Started#7-plotting-the-output).
