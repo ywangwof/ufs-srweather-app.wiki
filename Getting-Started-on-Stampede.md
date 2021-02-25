@@ -15,10 +15,10 @@ Then, check out the submodules for the SRW application.
 Visit [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki) for instructions to install the prerequisite libraries. 
 
    ### 2.2 Fix files
-Download the static files required for running the SRW Application from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/fix/).
+Download the static files required for running the SRW Application from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/fix/fix_files.tar.gz) or from [Amazon Web Services (AWS) cloud storage](https://ufs-data.s3.amazonaws.com/public_release/ufs-srweather-app-v1.0.0/fix/fix_files.tar.gz).
 
    ### 2.3 Pre-staged raw initial conditions
-Download raw initial conditions for your case to be run and the path should be set in `config.sh` as described in Section 5.
+Download raw initial conditions for your case to be run from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/simple_test_case/gst_model_data.tar.gz) or from [Amazon Web Services (AWS) cloud storage](https://ufs-data.s3.amazonaws.com/public_release/ufs-srweather-app-v1.0.0/ic/gst_model_data.tar.gz). The path to this data should be set in `config.sh` as described in Section 5.
 
    ### 2.4 Python modules
 Install **Miniconda3** and the required Python modules in your own user space (preferably `$WORK/miniconda3` to avoid disk usage issues in `$HOME`). When asked by the installer whether to initialize `conda` in your `.bash_profile`, make sure to say no (unless you want that). Instead, run the conda init command by hand or create a script to source.
@@ -34,7 +34,7 @@ Install **Miniconda3** and the required Python modules in your own user space (p
    $> conda install pyyaml
    $> conda install cartopy
    $> conda install matplotlib
-   #$> conda install scipy
+   $> conda install scipy
    $> conda install -c conda-forge pygrib
 ```
 Next time, when you log in to a new terminal, you can just execute
@@ -158,5 +158,6 @@ After each job, you can check the job standard output (`out.make_xxxx_%j`) and s
 ## 7. Plotting the output:
 If you have installed all the Python modules as described in section 2.4, you can plot the SRW Application forecast by following Step 7 in [Getting Started](https://github.com/ufs-community/ufs-srweather-app/wiki/Getting-Started#7-plotting-the-output).
 
-For more detailed information on the application, see the [UFS Short-Range Weather App Users Guide](https://ufs-srweather-app.readthedocs.io/en/latest/).
+The Natural Earth shapefiles required for this application can be downloaded from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/natural_earth/natural_earth_ufs-srw-release-v1.0.0.tar.gz) or from [Amazon Web Services (AWS) cloud storage](https://ufs-data.s3.amazonaws.com/public_release/ufs-srweather-app-v1.0.0/natural_earth/natural_earth_ufs-srw-release-v1.0.0.tar.gz). 
 
+For more detailed information on the application, see the [UFS Short-Range Weather App Users Guide](https://ufs-srweather-app.readthedocs.io/en/latest/).
