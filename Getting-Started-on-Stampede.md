@@ -12,27 +12,35 @@ Then, check out the submodules for the SRW application.
 ## 2. Prepare to Build
 
    ### 2.1 Prerequisite Libraries
-Visit [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki) for instructions to install the prerequisite libraries. You can also use the installed library in an user directory here, _/work/00315/tg455890/stampede2/regional_fv3/ufs_testing2/INSTALL_.
+Visit [NCEPLIBS-external wiki page](https://github.com/NOAA-EMC/NCEPLIBS-external/wiki) for instructions to install the prerequisite libraries. 
 
    ### 2.2 Fix files
-Download the static files required for running the SRW Application from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/fix/) or use the existing ones in an user directory here, _/work/00315/tg455890/stampede2/regional_fv3/fix_am_ && _/work/00315/tg455890/stampede2/regional_fv3/fix_orog_.
+Download the static files required for running the SRW Application from the [FTP data repository](https://ftp.emc.ncep.noaa.gov/EIB/UFS/SRW/v1p0/fix/).
 
    ### 2.3 Pre-staged raw initial conditions
-Download raw initial conditions for your case to be run and the path should be set in `config.sh` as described in Section 5. A sample of GFS dataset at _2019061500_ is available here, _/work/00315/tg455890/stampede2/regional_fv3/gfs/2019061500_.
+Download raw initial conditions for your case to be run and the path should be set in `config.sh` as described in Section 5.
 
    ### 2.4 Python modules
-Load module python 3.7 and install these Python3 modules, `f90nml`, `Jinja2`, `Cartopy` and `pygrib` etc., here are the instructions to install modules `f90nml` and `Jinja2` in your home directory,
+Install **Miniconda3** and the required Python modules in your own user space (preferably `$WORK/miniconda3` to avoid disk usage issues in `$HOME`). When asked by the installer whether to initialize `conda` in your `.bash_profile`, make sure to say no (unless you want that). Instead, run the conda init command by hand or create a script to source.
 ```
-   module load python3
+   $> wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+   $> sh Miniconda3-latest-Linux-x86_64.sh
+   $> # init conda or create script to source that contains the following line
+   $> eval "$(/path/to/your/conda/installation/bin/conda shell.bash hook)"
+   $> conda create --name regional_workflow
+   $> conda activate regional_workflow
+   $> conda install -c conda-forge f90nml
+   $> conda install jinja2
+   $> conda install pyyaml
+   $> conda install cartopy
+   $> conda install matplotlib
+   #$> conda install scipy
+   $> conda install -c conda-forge pygrib
 ```
+Next time, when you log in to a new terminal, you can just execute
 ```
-   $> pip3 install --user f90nml
-   $> pip3 install --user Jinja2
-```
-
-If you do not want to install these Python packages, you can also set up your ``PYTHONPATH`` directory to use the installed ones for Python3.7 in ``/home1/00315/tg455890/.local/lib/python3.7/site-packages``. For example, using bash shell:
-```
-    export PYTHONPATH=/home1/00315/tg455890/.local/lib/python3.7/site-packages
+  $> eval "$(/path/to/your/conda/installation/bin/conda shell.bash hook)"
+  $> conda activate regional_workflow
 ```
 
 ## 3. Set up the build environment
@@ -46,16 +54,28 @@ module load autotools/1.1
 module load xalt/2.8
 module load TACC
 
-module load python3/3.7.0
 module load intel/18.0.2
 module load cmake/3.16.1
 module load impi/18.0.2
 module load pnetcdf/1.11.0
 module load netcdf/4.6.2
 ```
-An example of environment setting is provided here,  _/work/00315/tg455890/stampede2/regional_fv3/ufs_testing/build_stampede_intel.env_. You can just source this file before building as (**for bash shell only**)
+And set these environment variables
 ```
-source /work/00315/tg455890/stampede2/regional_fv3/ufs_testing/build_stampede_intel.env
+module use -a /path/to/NCEPLIBS/library/modules
+module load NCEPLIBS/2.0.0
+module load esmf/8.0.0
+
+export CC=icc
+export CXX=icpc
+export FC=ifort
+export NETCDF=${TACC_NETCDF_DIR}
+
+export CMAKE_C_COMPILER=mpiicc
+export CMAKE_CXX_COMPILER=mpiicpc
+export CMAKE_Fortran_COMPILER=mpiifort
+
+export CMAKE_Platform=stampede.intel
 ```
 
 ## 4. Build the executables:
@@ -79,9 +99,11 @@ If this step is successful, there should be twelve executables in `ufs-srweather
   
 Edit ``config.sh`` to use an account you can charge to ``ACCOUNT``, and the name of the experiment ``EXPT_SUBDIR``. 
 ```
-MACHINE="Stampede"
+MACHINE="STAMPEDE"
 ACCOUNT="your account"	
 EXPT_SUBDIR="my_expt_name"
+
+...
 
 USE_USER_STAGED_EXTRN_FILES="TRUE"
 EXTRN_MDL_SOURCE_BASEDIR_ICS="/path-to/model_data/FV3GFS"
@@ -106,19 +128,19 @@ Then generate the workflow:
 
 Since there is still no `rocoto` installed on **Stampede2**, users should run the SRW Application tasks one by one using the wrapper scripts in _ufs-srweather-app/regional_workflow/ush/wrappers_. 
 
-A set of help scripts is available in _/work/00315/tg455890/stampede2/regional_fv3/fv3sar.odin_ that may be useful for you to get started. You can copy the whole directory or clone it using this command,
+A set of help scripts is available as [fv3lam-slurm](https://github.com/dtcenter/fv3lam-slurm) that may be useful for you to get started. You can clone the repository using this command,
 ```
    $> cd $EXPT_DIR
-   $> git clone /work/00315/tg455890/stampede2/regional_fv3/fv3sar.odin fv3lam.stampede
+   $> git clone https://github.com/dtcenter/fv3lam-slurm fv3lam.stampede
    $> cd fv3lam.stampede
 ```
-where `$EXPT_DIR` is the experimental directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above (**Please replace $EXPT_DIR with your actual experiment path above and all the following commands**). 
+where `$EXPT_DIR` is the experiment directory created by the script ****generate_FV3SAR_wflow.sh**** in Section 5 above (**Please replace $EXPT_DIR with your actual experiment path above and all the following commands**). 
 
 Please read file `README.md` in that directory first. Or you can get a brief instruction about this script by running
 ```
    $> run_fv3lam.sh -h
 ```
-Basically, the script just inserts the SLURM directives (based on the settings in `$EXPT_DIR/FV3LAM_wflow.xml` that is generated in Section 5 above) to the wrapper scripts and then run them one by one (the generated job scripts for all tasks will be in directory `$EXPT_DIR/log`) . 
+Basically, the script just inserts the SLURM directives (based on the settings in `$EXPT_DIR/FV3LAM_wflow.xml` that is generated in Section 5 above) to the wrapper scripts and then run them one by one. The generated job scripts for all tasks will be in directory `$EXPT_DIR/log`. 
 
 First, you run
 ```
@@ -130,14 +152,12 @@ Then, you can run
 ```
   $> run_fv3lam.sh -m stampede  $EXPT_DIR/var_defns.sh job_name
 ```
-Where the `job_name` is any one from `[grid, orog, sfc, ics, lbc, fcst, post]` in that order.
+Where the `job_name` is any one from `[grid, orog, sfc, ics, lbcs, fcst, post]` in that order.
 
 After each job, you can check the job standard output (`out.make_xxxx_%j`) and standard error (`err.make_xxxx_%j`) in `$EXPT_DIR/log`, where _xxxx_ is the `job_name` from above and `%j` is the job id assigned by the SLURM scheduler.
     
 ## 7. Plotting the output:
-If you have installed "Cartopy" & "pygrib" and other required python3 modules, you can plot the SRW Application forecast by following Step 7   in [Getting Started](https://github.com/ufs-community/ufs-srweather-app/wiki/Getting-Started#7-plotting-the-output).
-
-I still did not test the plotting scripts on Stampede and I will update this page when it is fully tested.
+If you have installed all the Python modules as described in section 2.4, you can plot the SRW Application forecast by following Step 7 in [Getting Started](https://github.com/ufs-community/ufs-srweather-app/wiki/Getting-Started#7-plotting-the-output).
 
 For more detailed information on the application, see the [UFS Short-Range Weather App Users Guide](https://ufs-srweather-app.readthedocs.io/en/latest/).
 
